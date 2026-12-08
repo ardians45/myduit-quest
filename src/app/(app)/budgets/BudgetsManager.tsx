@@ -64,12 +64,12 @@ export function BudgetsManager({ month, budgets, categories, userId }: { month: 
 
   return (
     <>
-      <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Button small variant="secondary" aria-label="Bulan sebelumnya" onClick={() => router.push(`/budgets?m=${shiftMonth(month, -1)}`)}>
             <ChevronLeft size={18} />
           </Button>
-          <span className="min-w-36 text-center font-display text-lg font-bold">{monthLabel(month)}</span>
+          <span className="min-w-32 text-center font-display text-lg font-bold">{monthLabel(month)}</span>
           <Button small variant="secondary" aria-label="Bulan berikutnya" onClick={() => router.push(`/budgets?m=${shiftMonth(month, 1)}`)}>
             <ChevronRight size={18} />
           </Button>
@@ -154,7 +154,7 @@ export function BudgetsManager({ month, budgets, categories, userId }: { month: 
               </Select>
             </Field>
             <Field label="Batas per bulan (Rp)">
-              <Input type="number" inputMode="numeric" min={1} step="1" value={form.limit_amount} onChange={(e) => setForm({ ...form, limit_amount: e.target.value })} autoFocus placeholder="500000" />
+              <Input type="number" inputMode="numeric" min={1} step="1" value={form.limit_amount} onChange={(e) => setForm({ ...form, limit_amount: e.target.value })} autoFocus placeholder="mis. 500000" />
             </Field>
             <button type="submit" className="hidden" />
           </form>

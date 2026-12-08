@@ -28,6 +28,8 @@ const MODULE_ICON: Record<string, LucideIcon> = {
   logs: ScrollText,
 };
 
+const SHORT: Record<string, string> = { admin: "Admin", mentor: "Mentor", pemain: "Pemain" };
+
 interface Form { id?: string; code: string; name: string; description: string; system: boolean }
 
 export function RolesManager({
@@ -131,13 +133,14 @@ export function RolesManager({
       <SectionTitle>Matriks Permission</SectionTitle>
       <Card className="!p-0">
         <div className="max-h-[70vh] overflow-auto rounded-[20px]">
-          <table className="w-full min-w-[520px] border-collapse text-sm">
+          <table className="w-full border-collapse sm:min-w-[520px] text-sm">
             <thead>
               <tr>
-                <th className="sticky left-0 top-0 z-30 border-b border-line bg-white px-3 py-3 text-left font-display text-sm font-bold">Permission</th>
+                <th className="sticky left-0 top-0 z-30 border-b border-line bg-white px-2 py-3 text-left sm:px-3 font-display text-sm font-bold">Permission</th>
                 {roles.map((r) => (
-                  <th key={r.id} className="sticky top-0 z-20 whitespace-nowrap border-b border-line bg-white px-3 py-3 text-center font-display text-sm font-bold">
-                    {r.name}
+                  <th key={r.id} className="sticky top-0 z-20 whitespace-nowrap border-b border-line bg-white px-1.5 py-3 text-center sm:px-3 font-display text-sm font-bold">
+                    <span className="sm:hidden">{SHORT[r.code] ?? r.name}</span>
+                    <span className="hidden sm:inline">{r.name}</span>
                   </th>
                 ))}
               </tr>
@@ -215,15 +218,15 @@ function PermGroup({
       </tr>
       {perms.map((p) => (
         <tr key={p.id} className="border-t border-line hover:bg-primary/[0.04]">
-          <td className="sticky left-0 z-10 bg-white px-3 py-2">
-            <code className="text-[13px] font-semibold text-ink">{p.code}</code>
+          <td className="sticky left-0 z-10 bg-white px-2 py-2 sm:px-3">
+            <code className="break-all text-[12px] font-semibold text-ink sm:text-[13px]">{p.code}</code>
             <div className="text-xs text-mute">{p.description}</div>
           </td>
           {roles.map((r) => {
             const key = `${r.id}:${p.id}`;
             const locked = r.code === "admin" && p.code === "rbac.manage";
             return (
-              <td key={r.id} className="px-3 py-2 text-center">
+              <td key={r.id} className="px-1.5 py-2 text-center sm:px-3">
                 <span title={locked ? "Tidak boleh dicabut" : undefined} className="inline-flex">
                   <Switch
                     checked={set.has(key)}

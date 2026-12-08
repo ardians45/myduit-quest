@@ -305,8 +305,8 @@ button:focus-visible {
   box-shadow: 0 0 0 4px rgba(147, 51, 234, 0.12);
 }
 .field::placeholder {
-  color: #9ca3af;
-  font-weight: 500;
+  color: #8a91a0;
+  font-weight: 400;
 }
 select.field {
   appearance: none;

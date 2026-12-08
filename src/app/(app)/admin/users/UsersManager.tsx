@@ -49,7 +49,7 @@ export function UsersManager({ users, roles, selfId }: { users: Profile[]; roles
 
       {list.length === 0 && <EmptyState icon="circle-dot" title="Pengguna tidak ditemukan" />}
 
-      <div className="grid gap-3">
+      <div className="grid grid-cols-1 gap-3">
         {list.map((u) => {
           const self = u.id === selfId;
           return (
@@ -60,7 +60,7 @@ export function UsersManager({ users, roles, selfId }: { users: Profile[]; roles
                   <p className="truncate font-display text-base font-bold leading-tight">
                     {u.display_name} {self && <Badge color="#6366f1">Kamu</Badge>} {!u.is_active && <Badge color="#fb7185">Nonaktif</Badge>}
                   </p>
-                  <p className="truncate text-xs text-mute">
+                  <p className="break-words text-xs text-mute">
                     {u.email} · gabung {fmtDate(u.created_at)} · Lv {u.level} {levelTitle(u.level)} · {num(u.xp)} XP
                   </p>
                 </div>
@@ -70,7 +70,7 @@ export function UsersManager({ users, roles, selfId }: { users: Profile[]; roles
                     value={u.role_id ?? ""}
                     disabled={self}
                     onChange={(e) => setRole(u, e.target.value)}
-                    className="sm:!w-48"
+                    className="min-w-0 flex-1 sm:!w-48 sm:flex-none"
                   >
                     {!u.role_id && <option value="">(tanpa role)</option>}
                     {roles.map((r) => (
@@ -81,11 +81,11 @@ export function UsersManager({ users, roles, selfId }: { users: Profile[]; roles
                   </Select>
                   <Can perm="users.manage">
                     {u.is_active ? (
-                      <Button small variant="danger" disabled={self} onClick={() => setTarget(u)}>
+                      <Button small variant="danger" className="shrink-0" disabled={self} onClick={() => setTarget(u)}>
                         <UserX size={15} /> Nonaktifkan
                       </Button>
                     ) : (
-                      <Button small variant="success" loading={busy} onClick={() => setActive(u, true)}>
+                      <Button small variant="success" className="shrink-0" loading={busy} onClick={() => setActive(u, true)}>
                         <UserCheck size={15} /> Aktifkan
                       </Button>
                     )}

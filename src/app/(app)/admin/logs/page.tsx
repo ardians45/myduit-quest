@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requirePermission } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { describeActivity } from "@/lib/activity";
 import { fmtDateTime } from "@/lib/format";
 import { Card } from "@/components/ui/Card";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/Misc";
@@ -47,7 +48,7 @@ export default async function AdminLogsPage({ searchParams }: { searchParams: Pr
             {logs.map((l) => (
               <li key={l.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-2.5 text-sm">
                 <Badge color={ACTION_COLOR[l.action] ?? "#94a3b8"}>{ACTION_LABEL[l.action] ?? l.action}</Badge>
-                <span className="font-display text-[13px] font-semibold text-ink">{l.entity}</span>
+                <span className="font-display text-[13px] font-semibold text-ink">{describeActivity(l.action, l.entity)}</span>
                 <span className="min-w-0 flex-1 truncate text-mute">{summary(l)}</span>
                 <span className="num text-xs text-mute">
                   {l.actor_name ?? "Sistem"} · {fmtDateTime(l.created_at)}

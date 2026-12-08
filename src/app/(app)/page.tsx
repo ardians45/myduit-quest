@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, Crown, Flag, Lightbulb, Sparkles, Swords, Users } from "lucide-react";
 import { can, requirePermission } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { describeActivity } from "@/lib/activity";
 import { currentMonth, fmtDate, fmtDateTime, levelProgress, levelTitle, monthLabel, num, rupiah, todayWIB } from "@/lib/format";
 import { Card } from "@/components/ui/Card";
 import { HpBar } from "@/components/ui/HPBar";
@@ -478,7 +479,7 @@ async function GuildBoard({ supabase, month, showLogs }: { supabase: SB; month: 
               {l.map((x) => (
                 <div key={x.id} className="flex items-center justify-between gap-3 px-2.5 py-2.5 text-sm">
                   <span className="min-w-0 truncate">
-                    <b className="font-bold text-ink">{x.actor_name ?? "Sistem"}</b> <span className="text-mute">· {x.action} {x.entity}</span>
+                    <b className="font-bold text-ink">{x.actor_name ?? "Sistem"}</b> <span className="text-mute">{describeActivity(x.action, x.entity)}</span>
                   </span>
                   <span className="shrink-0 text-[11px] text-mute">{fmtDateTime(x.created_at)}</span>
                 </div>

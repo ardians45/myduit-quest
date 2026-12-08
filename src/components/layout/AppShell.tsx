@@ -132,7 +132,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      <main className="mx-auto w-full max-w-5xl px-4 pb-36 pt-8 lg:px-8 lg:pb-12 lg:pt-10">{children}</main>
+      <main className="mx-auto w-full max-w-5xl overflow-x-clip px-4 pb-36 pt-8 lg:px-8 lg:pb-12 lg:pt-10">{children}</main>
 
       {/* Bottom nav HP */}
       <nav aria-label="Navigasi bawah" className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-white/60 bg-white/80 pb-3 pt-2 shadow-[0_-10px_40px_-10px_rgba(147,51,234,0.08)] backdrop-blur-xl lg:hidden">
