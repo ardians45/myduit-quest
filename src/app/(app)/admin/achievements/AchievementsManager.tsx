@@ -91,10 +91,10 @@ export function AchievementsManager({ achievements, unlocked }: { achievements: 
                 <p className="font-display text-base font-bold leading-tight">{a.name}</p>
                 <p className="text-sm text-mute">{a.description}</p>
                 <div className="mt-1 flex flex-wrap gap-2">
-                  <Badge color="#22d3ee">
+                  <Badge color="#6366f1">
                     {a.threshold} {unit(a.condition_type)}
                   </Badge>
-                  <Badge color="#f5b83d">+{a.xp_reward} XP</Badge>
+                  <Badge color="#d97706">+{a.xp_reward} XP</Badge>
                   <Badge color="#8b5cf6">{unlocked[a.id] ?? 0} pemain</Badge>
                   {!a.is_active && <Badge color="#94a3b8">Nonaktif</Badge>}
                 </div>
@@ -158,7 +158,7 @@ export function AchievementsManager({ achievements, unlocked }: { achievements: 
               </Field>
             </div>
             <IconPicker value={form.icon} onChange={(icon) => setForm({ ...form, icon })} groups={PICKER_SETS.achievement} />
-            <div className="mb-2 flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5">
+            <div className="mb-2 flex items-center justify-between rounded-xl border border-line bg-primary/[0.04] px-3 py-2.5">
               <span className="text-sm font-semibold">Aktif</span>
               <Switch checked={form.is_active} onChange={(v) => setForm({ ...form, is_active: v })} label="Aktif" />
             </div>
@@ -167,7 +167,7 @@ export function AchievementsManager({ achievements, unlocked }: { achievements: 
         )}
       </Modal>
 
-      <ConfirmDialog open={!!del} loading={busy} onClose={() => setDel(null)} onConfirm={remove} message={<>Achievement <b className="text-white">{del?.name}</b> akan dihapus, termasuk catatan siapa saja yang sudah membukanya.</>} />
+      <ConfirmDialog open={!!del} loading={busy} onClose={() => setDel(null)} onConfirm={remove} message={<>Achievement <b className="text-ink">{del?.name}</b> akan dihapus, termasuk catatan siapa saja yang sudah membukanya.</>} />
     </>
   );
 }

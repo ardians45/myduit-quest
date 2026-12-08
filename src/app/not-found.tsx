@@ -1,20 +1,19 @@
 import { LinkButton } from "@/components/ui/Button";
-import { CoinMark } from "@/components/art";
+import { Island } from "@/components/visuals/Island";
 
 export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-6 text-center">
-      <div className="relative">
-        <span className="absolute inset-0 -z-10 scale-150 rounded-full bg-violet/25 blur-2xl" aria-hidden />
-        <div className="opacity-90 [filter:grayscale(0.35)]">
-          <CoinMark size={92} />
-        </div>
+      <div className="h-[200px] w-[230px]">
+        <Island level={1} hp={45} />
       </div>
-      <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-cyan">Error 404</p>
-      <h1 className="mt-1 font-display text-4xl font-extrabold tracking-tight text-white">Peta Tidak Ketemu</h1>
-      <p className="mt-3 text-mute">Halaman yang kamu cari tidak ada di dunia ini. Mungkin sudah dijarah monster.</p>
+      <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.2em] text-primary">Error 404</p>
+      <h1 className="mt-1 font-display text-4xl font-black tracking-tight text-ink">Halaman Tidak Ketemu</h1>
+      <p className="mt-3 text-mute">Halaman yang kamu cari tidak ada di sini. Yuk kembali ke bentengmu.</p>
       <div className="mt-6">
-        <LinkButton href="/">Kembali ke Markas</LinkButton>
+        <LinkButton href="/">
+          Kembali ke Beranda
+        </LinkButton>
       </div>
     </div>
   );

@@ -23,6 +23,8 @@ interface GameApi {
   /** Hanya refresh data server (tanpa XP). */
   refresh: () => void;
   celebrate: () => void;
+  /** Waktu (ms) reward terakhir: dipakai pulau untuk menyebar koin. */
+  rewardAt: number;
 }
 
 const Ctx = createContext<GameApi | null>(null);
@@ -36,9 +38,9 @@ export function useGame(): GameApi {
 let seq = 1;
 
 const TOAST_STYLE: Record<ToastKind, string> = {
-  success: "border-emerald/30 bg-[#0b2a24]/95 text-emerald-100",
-  error: "border-rose/35 bg-[#33111f]/95 text-rose-100",
-  info: "border-cyan/30 bg-[#0b2433]/95 text-cyan-100",
+  success: "border-success/25 bg-white text-ink [&_svg]:text-success",
+  error: "border-danger/25 bg-white text-ink [&_svg]:text-danger",
+  info: "border-secondary/25 bg-white text-ink [&_svg]:text-secondary",
 };
 const TOAST_ICON = { success: CheckCircle2, error: AlertCircle, info: Info } as const;
 
@@ -50,11 +52,12 @@ export function GameFeedbackProvider({ children }: { children: ReactNode }) {
   const [pops, setPops] = useState<Pop[]>([]);
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const levelRef = useRef(profile.level);
+  const [rewardAt, setRewardAt] = useState(0);
 
   const celebrate = useCallback(() => {
     if (reduce) return;
     import("canvas-confetti").then(({ default: confetti }) => {
-      const colors = ["#8b5cf6", "#22d3ee", "#f5b83d", "#34d399", "#fb7185"];
+      const colors = ["#9333ea", "#6366f1", "#fbbf24", "#22c55e", "#f43f5e"];
       confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 }, colors, disableForReducedMotion: true });
       setTimeout(() => confetti({ particleCount: 50, angle: 60, spread: 60, origin: { x: 0, y: 0.7 }, colors }), 180);
       setTimeout(() => confetti({ particleCount: 50, angle: 120, spread: 60, origin: { x: 1, y: 0.7 }, colors }), 300);
@@ -71,6 +74,7 @@ export function GameFeedbackProvider({ children }: { children: ReactNode }) {
 
   const reward = useCallback(
     async (xp: number) => {
+      setRewardAt(Date.now());
       if (xp > 0) {
         const id = seq++;
         setPops((p) => [...p, { id, xp }]);
@@ -96,7 +100,7 @@ export function GameFeedbackProvider({ children }: { children: ReactNode }) {
     [celebrate, profile.id, router],
   );
 
-  const api = useMemo(() => ({ reward, toast, refresh, celebrate }), [reward, toast, refresh, celebrate]);
+  const api = useMemo(() => ({ reward, toast, refresh, celebrate, rewardAt }), [reward, toast, refresh, celebrate, rewardAt]);
   const current = queue[0];
 
   return (
@@ -108,7 +112,7 @@ export function GameFeedbackProvider({ children }: { children: ReactNode }) {
         {pops.map((p) => (
           <div
             key={p.id}
-            className="xp-pop flex items-center gap-1.5 rounded-full border border-violet/50 bg-gradient-to-r from-[#5b45e0] to-[#8b5cf6] px-4 py-1.5 font-display text-sm font-bold text-white shadow-[0_10px_30px_-8px_rgba(139,92,246,0.9)]"
+            className="xp-pop flex items-center gap-1.5 rounded-full border border-white/40 bg-gradient-to-r from-primary to-primary-dark px-4 py-1.5 font-display text-sm font-bold text-white shadow-[0_10px_30px_-8px_rgba(147,51,234,0.7)]"
           >
             <Sparkles size={15} /> +{p.xp} XP
           </div>
@@ -142,7 +146,7 @@ export function GameFeedbackProvider({ children }: { children: ReactNode }) {
         {current && (
           <motion.div
             key={current.type === "level" ? `l${current.level}` : current.ach.id}
-            className="fixed inset-0 z-[90] grid place-items-center bg-[#03050d]/80 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[90] grid place-items-center bg-slate-900/35 p-4 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -157,7 +161,7 @@ export function GameFeedbackProvider({ children }: { children: ReactNode }) {
             >
               {current.type === "level" ? (
                 <>
-                  <div className="text-xs font-bold uppercase tracking-[0.18em] text-cyan">Level Up</div>
+                  <div className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Level Up</div>
                   <motion.div
                     className="mx-auto my-3 w-fit"
                     initial={reduce ? false : { scale: 0.3, rotate: -15 }}
@@ -166,12 +170,12 @@ export function GameFeedbackProvider({ children }: { children: ReactNode }) {
                   >
                     <LevelEmblem level={current.level} size={132} />
                   </motion.div>
-                  <p className="font-display text-2xl font-bold text-white">{levelTitle(current.level)}</p>
+                  <p className="font-display text-2xl font-black text-ink">{levelTitle(current.level)}</p>
                   <p className="mt-1 text-sm text-mute">Keren! Terus catat keuanganmu biar makin sakti.</p>
                 </>
               ) : (
                 <>
-                  <div className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Achievement Terbuka</div>
+                  <div className="text-xs font-bold uppercase tracking-[0.18em] text-warning">Achievement Terbuka</div>
                   <motion.div
                     className="mx-auto my-4 w-fit"
                     initial={reduce ? false : { scale: 0.2, rotate: -240, opacity: 0 }}
@@ -180,10 +184,10 @@ export function GameFeedbackProvider({ children }: { children: ReactNode }) {
                   >
                     <AchievementBadge icon={current.ach.icon} size={112} />
                   </motion.div>
-                  <p className="font-display text-xl font-bold text-white">{current.ach.name}</p>
+                  <p className="font-display text-xl font-black text-ink">{current.ach.name}</p>
                   <p className="mt-1 text-sm text-mute">{current.ach.description}</p>
                   {current.ach.xp_reward > 0 && (
-                    <p className="mt-3 inline-flex items-center gap-1 rounded-full bg-violet/20 px-3 py-1 font-display text-sm font-bold text-violet-200">
+                    <p className="mt-3 inline-flex items-center gap-1 rounded-full bg-lav px-3 py-1 font-display text-sm font-bold text-primary">
                       <Sparkles size={14} /> +{current.ach.xp_reward} XP
                     </p>
                   )}

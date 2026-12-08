@@ -7,13 +7,13 @@ export function StreakFlame({ size = 24, lit = true, className }: { size?: numbe
     <svg width={size} height={size} viewBox="0 0 64 64" className={className} aria-hidden>
       <defs>
         <linearGradient id={`${id}-o`} x1="32" y1="60" x2="32" y2="4" gradientUnits="userSpaceOnUse">
-          <stop stopColor={lit ? "#FB7185" : "#4A5170"} />
-          <stop offset="0.55" stopColor={lit ? "#FB923C" : "#667091"} />
-          <stop offset="1" stopColor={lit ? "#FBBF24" : "#8A93B2"} />
+          <stop stopColor={lit ? "#FB7185" : "#D1D5DB"} />
+          <stop offset="0.55" stopColor={lit ? "#FB923C" : "#E5E7EB"} />
+          <stop offset="1" stopColor={lit ? "#FBBF24" : "#9CA3AF"} />
         </linearGradient>
         <linearGradient id={`${id}-i`} x1="32" y1="58" x2="32" y2="28" gradientUnits="userSpaceOnUse">
-          <stop stopColor={lit ? "#FDE68A" : "#8A93B2"} />
-          <stop offset="1" stopColor={lit ? "#FFF7D1" : "#B4BBD3"} />
+          <stop stopColor={lit ? "#FDE68A" : "#9CA3AF"} />
+          <stop offset="1" stopColor={lit ? "#FFF7D1" : "#F3F4F6"} />
         </linearGradient>
       </defs>
       <path d="M32 3 C35 16 51 22 51 40 C51 52 43 61 32 61 C21 61 13 52 13 40 C13 32 18 27 22 21 C23 27 26 30 28.5 30 C27 20 28.5 10 32 3 Z" fill={`url(#${id}-o)`} />

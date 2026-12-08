@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui/Misc";
 import { BudgetsManager } from "./BudgetsManager";
 import type { BudgetStatus, Category } from "@/lib/types";
 
-export const metadata = { title: "Perisai HP | Myduit Gweh" };
+export const metadata = { title: "Benteng | Myduit Gweh" };
 
 export default async function BudgetsPage({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
   const { userId } = await requirePermission("budgets.view");
@@ -18,7 +18,7 @@ export default async function BudgetsPage({ searchParams }: { searchParams: Prom
   ]);
   return (
     <>
-      <PageHeader title="Perisai HP" subtitle="Anggaran per kategori: jaga HP-mu jangan sampai habis" icon="shield-check" />
+      <PageHeader title="Benteng" subtitle="Anggaran per kategori: jaga integritas bentengmu" icon="shield-check" />
       <BudgetsManager key={month} month={month} budgets={(budgets.data ?? []) as BudgetStatus[]} categories={(cats.data ?? []) as Category[]} userId={userId} />
     </>
   );

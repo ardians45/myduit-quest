@@ -99,7 +99,7 @@ export function CategoriesManager({
           {personal.length === 0 ? (
             <EmptyState icon="tags" title="Belum ada kategori pribadi" text="Tambahkan label khusus, mis. Kopi Sore atau Freelance." />
           ) : (
-            <Card className="divide-y divide-white/[0.07] !p-2">
+            <Card className="divide-y divide-line !p-2">
               {personal.map((c) => row(c, true, { update: "categories.update", delete: "categories.delete" }))}
             </Card>
           )}
@@ -107,7 +107,7 @@ export function CategoriesManager({
       )}
 
       <SectionTitle>Kategori Global {canGlobal ? "" : "(bawaan)"}</SectionTitle>
-      <Card className="divide-y divide-white/[0.07] !p-2">
+      <Card className="divide-y divide-line !p-2">
         {global.map((c) => row(c, canGlobal, { update: "categories.manage_global", delete: "categories.manage_global" }))}
       </Card>
 
@@ -146,7 +146,7 @@ export function CategoriesManager({
         )}
       </Modal>
 
-      <ConfirmDialog open={!!del} loading={busy} onClose={() => setDel(null)} onConfirm={remove} message={<>Kategori <b className="text-white">{del?.name}</b> akan dihapus. Anggaran di kategori ini ikut terhapus.</>} />
+      <ConfirmDialog open={!!del} loading={busy} onClose={() => setDel(null)} onConfirm={remove} message={<>Kategori <b className="text-ink">{del?.name}</b> akan dihapus. Anggaran di kategori ini ikut terhapus.</>} />
     </>
   );
 }

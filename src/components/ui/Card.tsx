@@ -1,27 +1,26 @@
 import type { CSSProperties, ReactNode } from "react";
 
 /**
- * Kartu glass halus. `hero` = border gradien tipis untuk kartu utama.
- * Prop `gold` dan `tilt` dipertahankan untuk kompatibilitas (gold = hero, tilt diabaikan).
+ * Kartu putih membulat dengan shadow lembut berlapis.
+ * `hero` = kartu utama yang lebih besar; `tint` = aksen gradien pastel; `lift` = terangkat saat hover.
  */
 export function Card({
   children,
   className = "",
   hero,
-  gold,
+  tint,
   lift,
   style,
 }: {
   children: ReactNode;
   className?: string;
   hero?: boolean;
-  gold?: boolean;
-  tilt?: boolean;
+  tint?: "lav" | "mint" | "peach" | "sky";
   lift?: boolean;
   style?: CSSProperties;
 }) {
   return (
-    <div style={style} className={`card ${hero || gold ? "card-hero" : ""} ${lift ? "card-lift" : ""} ${className}`}>
+    <div style={style} className={`card ${hero ? "card-hero" : ""} ${tint ? `card-${tint}` : ""} ${lift ? "card-lift" : ""} ${className}`}>
       {children}
     </div>
   );

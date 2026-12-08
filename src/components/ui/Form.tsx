@@ -45,7 +45,7 @@ export function IconPicker({
   return (
     <div className="mb-3.5">
       <span className={LABEL}>{label}</span>
-      <div className="max-h-52 space-y-2.5 overflow-y-auto rounded-xl border border-white/[0.08] bg-white/[0.03] p-2.5">
+      <div className="max-h-52 space-y-2.5 overflow-y-auto rounded-xl border-2 border-line bg-white p-2.5">
         {groups.map((g) => (
           <div key={g.label}>
             {groups.length > 1 && <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-mute/80">{g.label}</p>}
@@ -62,8 +62,8 @@ export function IconPicker({
                     title={k}
                     className={`grid h-10 place-items-center rounded-xl border transition ${
                       on
-                        ? "border-violet bg-violet/25 text-white shadow-[0_0_14px_-3px_rgba(139,92,246,0.9)]"
-                        : "border-transparent bg-white/[0.04] text-mute hover:bg-white/10 hover:text-white"
+                        ? "border-primary bg-primary text-white shadow-[0_8px_18px_-8px_rgba(147,51,234,0.7)]"
+                        : "border-transparent bg-lav/60 text-mute hover:bg-lav hover:text-primary"
                     }`}
                   >
                     <AppIcon name={k} size={19} />
@@ -91,11 +91,11 @@ export function ColorPicker({ value, onChange }: { value: string; onChange: (v: 
             aria-pressed={value === c}
             onClick={() => onChange(c)}
             style={{ background: c }}
-            className={`grid h-8 w-8 place-items-center rounded-full ring-offset-2 ring-offset-[#0d1126] transition ${
-              value === c ? "ring-2 ring-white" : "opacity-80 hover:opacity-100"
+            className={`grid h-8 w-8 place-items-center rounded-full ring-offset-2 ring-offset-white transition ${
+              value === c ? "ring-2 ring-ink" : "opacity-80 hover:opacity-100"
             }`}
           >
-            {value === c && <Check size={15} strokeWidth={3} className="text-black/70" />}
+            {value === c && <Check size={15} strokeWidth={3} className="text-white" />}
           </button>
         ))}
       </div>
@@ -113,15 +113,15 @@ export function Segmented<T extends string>({
   options: { value: T; label: string }[];
 }) {
   return (
-    <div className="mb-3.5 flex gap-1 rounded-xl border border-white/[0.08] bg-white/[0.04] p-1">
+    <div className="mb-3.5 flex gap-1 rounded-2xl bg-gray-200/50 p-1">
       {options.map((o) => (
         <button
           type="button"
           key={o.value}
           onClick={() => onChange(o.value)}
           aria-pressed={value === o.value}
-          className={`min-h-9 flex-1 rounded-lg px-3 py-1.5 font-display text-sm font-semibold transition ${
-            value === o.value ? "bg-violet/90 text-white shadow-[0_2px_10px_-2px_rgba(139,92,246,0.8)]" : "text-mute hover:text-white"
+          className={`min-h-9 flex-1 rounded-xl px-3 py-1.5 font-display text-sm font-bold transition ${
+            value === o.value ? "bg-white text-primary shadow-sm" : "text-mute hover:text-primary"
           }`}
         >
           {o.label}

@@ -86,7 +86,7 @@ export function WalletsManager({ wallets, userId }: { wallets: WalletBalance[]; 
         <Chest size={64} />
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-mute">Total saldo {wallets.length} dompet</p>
-          <p className="truncate font-display text-3xl font-bold text-gold">
+          <p className="truncate font-display text-3xl font-bold text-primary">
             <AnimatedNumber value={total} money />
           </p>
         </div>
@@ -135,12 +135,12 @@ export function WalletsManager({ wallets, userId }: { wallets: WalletBalance[]; 
                   ]}
                 />
               </div>
-              <p className={`mt-4 font-display text-2xl font-bold ${Number(w.balance) < 0 ? "text-rose" : "text-white"}`}>
+              <p className={`mt-4 font-display text-2xl font-bold ${Number(w.balance) < 0 ? "text-danger" : "text-ink"}`}>
                 <AnimatedNumber value={Number(w.balance)} money />
               </p>
               <p className="mt-1 text-xs text-mute">
-                Awal {rupiah(w.initial_balance)} · masuk <span className="text-emerald">{rupiah(w.total_income)}</span> · keluar{" "}
-                <span className="text-rose">{rupiah(w.total_expense)}</span>
+                Awal {rupiah(w.initial_balance)} · masuk <span className="text-success">{rupiah(w.total_income)}</span> · keluar{" "}
+                <span className="text-danger">{rupiah(w.total_expense)}</span>
               </p>
             </Card>
           ))}
@@ -193,7 +193,7 @@ export function WalletsManager({ wallets, userId }: { wallets: WalletBalance[]; 
         onConfirm={remove}
         message={
           <>
-            Dompet <b className="text-white">{del?.name}</b> beserta SEMUA transaksi di dalamnya akan dihapus permanen. Lanjutkan?
+            Dompet <b className="text-ink">{del?.name}</b> beserta SEMUA transaksi di dalamnya akan dihapus permanen. Lanjutkan?
           </>
         }
       />

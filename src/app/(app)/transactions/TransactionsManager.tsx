@@ -90,7 +90,7 @@ export function TransactionsManager({
     if (error) return toast(friendlyError(error), "error");
     const creating = !form.id;
     closeForm();
-    toast(creating ? (form.kind === "income" ? "Loot masuk!" : "Damage tercatat.") : "Transaksi diperbarui.");
+    toast(creating ? (form.kind === "income" ? "Pemasukan tercatat!" : "Pengeluaran tercatat.") : "Transaksi diperbarui.");
     if (creating) await reward(10);
     else refresh();
   }
@@ -211,7 +211,7 @@ export function TransactionsManager({
         {[...groups.entries()].map(([day, list]) => (
           <section key={day}>
             <h3 className="mb-1.5 px-1 text-[11px] font-bold uppercase tracking-[0.1em] text-mute">{fmtDay(day)}</h3>
-            <Card className="divide-y divide-white/[0.06] !p-1.5">
+            <Card className="divide-y divide-line !p-1.5">
               {list.map((t) => (
                 <div key={t.id} className="flex items-center gap-3 px-2 py-2.5">
                   <IconTile icon={t.categories?.icon} color={t.categories?.color ?? "#94a3b8"} size={42} />
@@ -221,7 +221,7 @@ export function TransactionsManager({
                       {t.categories?.name ?? "Tanpa kategori"} · <AppIcon name={t.wallets?.icon} size={12} className="shrink-0" /> <span className="truncate">{t.wallets?.name}</span>
                     </p>
                   </div>
-                  <p className={`shrink-0 font-display text-[0.95rem] font-bold ${t.kind === "income" ? "text-emerald" : "text-rose"}`}>
+                  <p className={`shrink-0 font-display text-[0.95rem] font-bold ${t.kind === "income" ? "text-success" : "text-danger"}`}>
                     {t.kind === "income" ? "+" : "-"}
                     {rupiah(t.amount)}
                   </p>
@@ -250,8 +250,8 @@ export function TransactionsManager({
             <Button variant="secondary" onClick={closeForm}>
               Batal
             </Button>
-            <Button variant={form?.kind === "income" ? "green" : "red"} loading={busy} onClick={save}>
-              {form?.id ? "Simpan" : form?.kind === "income" ? "Ambil Loot (+10 XP)" : "Catat Damage (+10 XP)"}
+            <Button variant={form?.kind === "income" ? "success" : "danger"} loading={busy} onClick={save}>
+              {form?.id ? "Simpan" : form?.kind === "income" ? "Simpan Pemasukan (+10 XP)" : "Simpan Pengeluaran (+10 XP)"}
             </Button>
           </>
         }
@@ -307,7 +307,7 @@ export function TransactionsManager({
         onConfirm={remove}
         message={
           <>
-            Transaksi <b className="text-white">{del && (del.note || del.categories?.name || "ini")}</b> senilai {del && rupiah(del.amount)} akan dihapus. Saldo dompet ikut berubah.
+            Transaksi <b className="text-ink">{del && (del.note || del.categories?.name || "ini")}</b> senilai {del && rupiah(del.amount)} akan dihapus. Saldo dompet ikut berubah.
           </>
         }
       />

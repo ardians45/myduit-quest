@@ -32,8 +32,8 @@ export function LevelEmblem({ level, size = 56, className }: { level: number; si
           <stop offset="1" stopColor={t.c} />
         </linearGradient>
         <linearGradient id={`${id}-in`} x1="32" y1="10" x2="32" y2="56" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#0B1022" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#0B1022" stopOpacity="0.85" />
+          <stop stopColor="#3B1070" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#3B1070" stopOpacity="0.85" />
         </linearGradient>
       </defs>
       <polygon points="32,3 58,17.5 58,46.5 32,61 6,46.5 6,17.5" fill={`url(#${id}-g)`} />

@@ -16,9 +16,9 @@ export interface CashflowRow { month: string; income: number; expense: number }
 export interface CategoryRow { name: string; icon: string; color: string; total: number }
 export interface DailyRow { day: number; income: number; expense: number }
 
-const axis = { stroke: "#8a93b2", fontSize: 12, tickLine: false, axisLine: false };
-const GRID = "rgba(255,255,255,0.06)";
-const tooltipStyle = { background: "#0d1126", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, color: "#e8ecf8", fontWeight: 600, fontSize: 13 };
+const axis = { stroke: "#6b7280", fontSize: 12, tickLine: false, axisLine: false };
+const GRID = "#eceef6";
+const tooltipStyle = { background: "#fff", border: "1px solid #eceef6", borderRadius: 16, color: "#111827", fontWeight: 700, fontSize: 13, boxShadow: "0 12px 30px -12px rgba(147,51,234,0.3)" };
 const short = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1).replace(".0", "")} jt` : n >= 1000 ? `${Math.round(n / 1000)} rb` : String(n));
 
 export function ReportView({
@@ -101,10 +101,10 @@ export function ReportView({
                     <CartesianGrid stroke={GRID} vertical={false} />
                     <XAxis dataKey="name" {...axis} />
                     <YAxis {...axis} tickFormatter={short} />
-                    <Tooltip contentStyle={tooltipStyle} formatter={(v) => rupiah(Number(v))} cursor={{ fill: "rgba(255,255,255,0.05)" }} />
-                    <Legend wrapperStyle={{ color: "#8a93b2", fontSize: 12 }} />
-                    <Bar dataKey="Pemasukan" fill="#34d399" radius={[8, 8, 0, 0]} />
-                    <Bar dataKey="Pengeluaran" fill="#fb7185" radius={[8, 8, 0, 0]} />
+                    <Tooltip contentStyle={tooltipStyle} formatter={(v) => rupiah(Number(v))} cursor={{ fill: "rgba(147,51,234,0.06)" }} />
+                    <Legend wrapperStyle={{ color: "#6b7280", fontSize: 12 }} />
+                    <Bar dataKey="Pemasukan" fill="#4ade80" radius={[10, 10, 0, 0]} />
+                    <Bar dataKey="Pengeluaran" fill="#fb7185" radius={[10, 10, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -122,7 +122,7 @@ export function ReportView({
                     <div role="img" aria-label="Grafik donat pengeluaran per kategori">
                       <ResponsiveContainer width="100%" height={220}>
                         <PieChart>
-                          <Pie data={categories} dataKey="total" nameKey="name" innerRadius={55} outerRadius={90} paddingAngle={2} stroke="#0d1126" strokeWidth={3}>
+                          <Pie data={categories} dataKey="total" nameKey="name" innerRadius={55} outerRadius={90} paddingAngle={2} stroke="#fff" strokeWidth={3}>
                             {categories.map((c, i) => (
                               <Cell key={i} fill={c.color} />
                             ))}
@@ -162,16 +162,16 @@ export function ReportView({
                             <stop offset="100%" stopColor="#fb7185" stopOpacity={0} />
                           </linearGradient>
                           <linearGradient id="gInc" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#34d399" stopOpacity={0.45} />
-                            <stop offset="100%" stopColor="#34d399" stopOpacity={0} />
+                            <stop offset="0%" stopColor="#4ade80" stopOpacity={0.45} />
+                            <stop offset="100%" stopColor="#4ade80" stopOpacity={0} />
                           </linearGradient>
                         </defs>
                         <CartesianGrid stroke={GRID} vertical={false} />
                         <XAxis dataKey="name" {...axis} />
                         <YAxis {...axis} tickFormatter={short} />
                         <Tooltip contentStyle={tooltipStyle} formatter={(v) => rupiah(Number(v))} labelFormatter={(l) => `Tanggal ${l}`} />
-                        <Legend wrapperStyle={{ color: "#8a93b2", fontSize: 12 }} />
-                        <Area type="monotone" dataKey="Pemasukan" stroke="#34d399" strokeWidth={2.5} fill="url(#gInc)" />
+                        <Legend wrapperStyle={{ color: "#6b7280", fontSize: 12 }} />
+                        <Area type="monotone" dataKey="Pemasukan" stroke="#4ade80" strokeWidth={2.5} fill="url(#gInc)" />
                         <Area type="monotone" dataKey="Pengeluaran" stroke="#fb7185" strokeWidth={2.5} fill="url(#gExp)" />
                       </AreaChart>
                     </ResponsiveContainer>

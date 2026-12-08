@@ -19,13 +19,13 @@ export function HpShield({ pct, size = 44, className }: { pct: number; size?: nu
           <stop offset="1" stopColor={b} />
         </linearGradient>
       </defs>
-      <path d={SHIELD} fill="#0B1022" />
+      <path d={SHIELD} fill="#E5E7EB" />
       <g clipPath={`url(#${id}-c)`}>
         <rect x="8" y={top} width="48" height={66 - top} fill={`url(#${id}-f)`} />
         <rect x="8" y={top} width="48" height="2.5" fill="#fff" fillOpacity="0.45" />
       </g>
-      <path d={SHIELD} fill="none" stroke="#fff" strokeOpacity="0.4" strokeWidth="2" />
-      <path d="M32 11 V54" stroke="#fff" strokeOpacity="0.14" strokeWidth="1.5" />
+      <path d={SHIELD} fill="none" stroke="#fff" strokeWidth="2.5" />
+      <path d="M32 11 V54" stroke="#fff" strokeOpacity="0.35" strokeWidth="1.5" />
     </svg>
   );
 }

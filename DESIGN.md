@@ -1,44 +1,27 @@
-# Myduit Gweh — Arah Desain v2 ("Modern Arcade")
+# Myduit Gweh: UI mengikuti MyDuit Quest asli
 
-Menggantikan bagian "Arah visual" di SPEC.md. Tujuannya: terasa seperti menu game modern yang premium (bersih, tajam, bercahaya halus), bukan kartun. Tetap ringan di HP.
+Tampilan app UAS ini disamakan dengan MyDuit Quest (https://myduit-quest.vercel.app): tema terang lavender, kartu putih membulat, shadow lembut, dan pulau melayang sebagai pusat Beranda. Fungsionalitas, RBAC, Server Actions, dan database tidak berubah.
 
 ## Aturan keras
-1. **Nol emoji** di seluruh UI, kode, dan data. Semua ikon pakai `lucide-react` atau aset SVG buatan sendiri.
-2. Data yang dulu menyimpan emoji (`categories.icon`, `wallets.icon`, `savings_goals.icon`, `challenges.icon`, `achievements.icon`, `profiles.avatar`) sekarang menyimpan **kunci ikon** (mis. `utensils`, `wallet`, `trophy`) atau **kunci avatar** (mis. `knight`). Satu registry (`src/lib/icons.ts`) memetakan kunci ke komponen lucide atau aset kustom. Kunci tidak dikenal → ikon fallback `circle-dot`.
-3. Tanpa three.js, tanpa gambar raster besar. Semua aset berupa SVG inline atau komponen React.
+1. Nol emoji di UI, kode, dan data. Ikon memakai `lucide-react` lewat registry `src/lib/icons.tsx` (kunci ikon disimpan di DB), IconPicker tetap dipakai.
+2. Ringan: hanya CSS dan SVG, tanpa three.js dan tanpa gambar raster besar. Animasi menghormati `prefers-reduced-motion`.
 
-## Fondasi visual
-- **Warna (token CSS di :root):**
-  - Latar `#070A14` dengan dua glow radial lembut (violet di kiri atas, cyan di kanan bawah).
-  - Surface `rgba(255,255,255,0.04)` dengan border `rgba(255,255,255,0.08)`; surface-2 sedikit lebih terang.
-  - Teks `#E8ECF8`, muted `#8A93B2`.
-  - Aksen: violet `#8B5CF6` (utama/XP), cyan `#22D3EE` (info), gold `#F5B83D` (koin/level), emerald `#34D399` (pemasukan), rose `#FB7185` (pengeluaran/damage).
-- **Tipografi** (next/font/google): display "Sora" (600–800) untuk judul dan angka besar; body "Plus Jakarta Sans". Angka uang pakai `font-variant-numeric: tabular-nums`. Hapus Lilita One / Nunito.
-- **Bentuk:** radius 16–20px untuk kartu dan 12px untuk input. Kartu glass halus (backdrop-blur hanya di nav/sheet, bukan di setiap kartu, demi performa). Border gradien tipis 1px pada kartu "hero".
-- **Ikon:** lucide stroke 2, ukuran 18–22. Ikon fitur diletakkan di "tile" 40px rounded-xl dengan gradien warna kategori pada opacity rendah, plus ikon berwarna penuh.
-- **Tombol:** primer bergradien violet ke indigo, dengan inner highlight di atas dan shadow bawah tipis (efek 3D halus). Saat ditekan `translateY(1px)` + scale 0.98. Varian: secondary (surface), ghost, danger. Tidak ada border tebal kartun.
-- **Gerak:** framer-motion, durasi 150–250ms, spring halus. Masuk halaman: fade+rise stagger kecil. Hormati `prefers-reduced-motion`.
+## Fondasi visual (`src/app/globals.css`)
+- Warna: primary `#9333EA` (ungu), secondary `#6366F1`, success `#22C55E`, warning `#F59E0B`, danger `#F43F5E`, gold `#FBBF24`. Latar `#F8F9FF` dengan blob gradien lavender, indigo, dan peach. Teks `#111827`/`#1F2937`, muted `#6B7280`. Pastel kartu: lav, mint, peach, sky.
+- Font: Plus Jakarta Sans (satu keluarga, bobot 600-900 untuk judul dan angka).
+- Kartu: putih semi-transparan, radius 24px (hero 32px), shadow berlapis lembut; aksen gradien pastel per jenis kartu (`card-lav|mint|peach|sky`); hover terangkat.
+- Tombol: utama navy `#111827` (dengan panah bila aksi lanjut), `accent` ungu bergradien untuk aksi menonjol dan tombol + tengah, `secondary` putih berbingkai, `success`/`danger` bergradien. Tekan = mengecil (scale).
+- Input putih, border 2px abu muda, fokus ring ungu. Switch ungu. Segmented abu dengan pil putih.
+- Bar: `hp` hijau/kuning/merah dengan kilau, `xp` ungu.
 
-## Aset SVG buatan sendiri (`src/components/art/`)
-Semua berupa komponen React SVG, dengan gradien dan id unik (`useId`):
-- `CoinMark`: koin emas bertepi, dengan "G" monogram, untuk logo/brand. Ganti Coin/Cube CSS lama.
-- `LevelEmblem`: perisai/hex bertingkat dengan angka level di tengah; warna berubah per tier gelar (Rookie abu-perak, Saver hijau, Treasurer emas, Wealth Knight violet, Legend gradien pelangi halus).
-- `StreakFlame`: api bergradien, untuk streak.
-- `XpBar`: bar dengan segmen dan kilau bergerak.
-- `HpShield`: perisai untuk anggaran (bar HP), berubah warna hijau → kuning → merah.
-- `BossSigil`: ilustrasi "boss" abstrak geometris untuk quest tabungan (tidak meniru karakter mana pun), dengan HP ring melingkar.
-- `Chest`: peti harta untuk dompet/total saldo.
-- `Badge` achievement: medali hex dengan ikon lucide di tengah; versi terkunci grayscale.
-- **Set avatar (8 avatar karakter abstrak geometris, berpalet sendiri):** `knight`, `mage`, `ranger`, `rogue`, `owl` (mentor), `dragon`, `robot`, `fox`. Profil bisa memilih avatar.
-- **Ilustrasi empty state** (3): belum ada transaksi, belum ada quest, akses terkunci (403). Bentuk geometris sederhana.
-- Ikon PWA dan favicon memakai `CoinMark`.
+## Komponen
+- `components/visuals/Island.tsx` + `IslandParts.tsx` + `island-utils.ts`: pulau melayang SVG. Bangunan naik tingkat: Lv1-2 rumah, Lv3-4 rumah + pagar + pohon, Lv5-6 menara batu, Lv7-9 kastil kecil, Lv10+ kastil besar dengan bendera berkibar. Dekorasi dari achievement milik user (satu achievement, satu dekorasi: lentera, pohon pinus, kincir angin, bendera, kristal, kolam, peti, bunga, panji, air mancur). Suasana mengikuti integritas benteng: AMAN (>70) cerah, awan, kilau; WASPADA (>40) berawan; KRITIS mendung, retakan, kilat, perisai berkedip. Pulau bergoyang halus; koin menyebar setelah mencatat transaksi.
+- `components/visuals/IslandStage.tsx`: pembungkus interaktif (popover info level saat bangunan di-tap, bubble status, monster quest tabungan yang mengarah ke /goals).
+- `components/ui/*`: Button, Card, HpBar, Form (Field, Input, Select, IconPicker, Segmented, Switch), Modal (bottom sheet terang), RowMenu, Misc (PageHeader, EmptyState, Badge, IconTile pastel, StatTile, SectionTitle).
+- `components/art/*`: Avatar (8 karakter), AchievementBadge, BossSigil, HpShield, LevelEmblem, StreakFlame, XpBar, CoinMark, Chest, EmptyArt (ilustrasi empty state), semuanya dengan palet terang.
+- `components/game/GameFeedback.tsx`: toast putih, popup +XP ungu, modal level-up/achievement terang dengan konfeti.
 
-## Pola layout
-- **HP:** top bar tipis berisi logo, chip streak, dan chip level (LevelEmblem mini). Bottom nav melayang (floating pill, blur) dengan 4 tab + tombol aksi tengah (lingkaran gradien, ikon `plus`). Tab aktif diberi indikator glow.
-- **Desktop ≥1024px:** sidebar kiri 260px (logo, menu bergrup per role, kartu profil mini di bawah), konten max-width 1200px, grid 12 kolom.
-- **Markas:** kartu hero (avatar + LevelEmblem + XpBar + streak), kartu saldo (Chest + angka besar beranimasi), statistik bulan ini (pemasukan/pengeluaran dengan sparkline kecil), quest aktif (BossSigil + ring), anggaran kritis (HpShield), tantangan hari ini, dan transaksi terbaru.
-- **List:** baris rapi berisi tile ikon, judul, meta muted, dan nominal kanan berwarna. Aksi ubah/hapus lewat menu `more-horizontal` atau swipe-friendly button, bukan teks "Ubah/Hapus" besar.
-- **Form:** bottom sheet di HP dan modal di desktop. Input dengan label kecil di atas, pilihan ikon lewat **icon picker grid** (dari registry), pilihan warna lewat swatch.
-- **Grafik (recharts):** warna dari token, grid tipis, tooltip gelap kustom.
-- **Admin matriks RBAC:** tabel sticky header dan kolom pertama, switch modern (bukan checkbox mentah), grup per modul dengan ikon modul.
-- **Umpan balik game:** toast "+10 XP" (pill violet dengan ikon `sparkles`), modal level-up (LevelEmblem membesar + konfeti warna token), dan popup achievement (Badge berputar masuk).
+## Layout dan navigasi
+- HP: bottom nav putih blur: Beranda (/), Statistik (/reports), tombol + ungu besar (/transactions?new=1), Benteng (/budgets), Profil (/profile). Role tanpa fitur tertentu memakai pengganti (Statistik -> Transaksi; Benteng -> Tantangan -> Pengguna; + hanya muncul bila boleh membuat transaksi). Menu lain (dompet, quest, kategori, tantangan, admin) ada di Profil dan di sidebar desktop.
+- Desktop (>=1024px): sidebar putih 272px bergaya sama, konten max-width 1024px.
+- Beranda pemain: chip level + XP + streak, pulau, kartu Integritas Benteng (sisa/limit total anggaran bulan ini, 100% bila belum ada anggaran), saldo per dompet, Misi hari ini (klaim tantangan), kalender streak 7 hari, grafik pengeluaran 7 hari, top 3 kategori, quest aktif, rak achievement, transaksi terbaru, Tips Mentor harian. Mentor/admin: pulau Guild Hall + ringkasan guild, papan peringkat XP, aktivitas terbaru.

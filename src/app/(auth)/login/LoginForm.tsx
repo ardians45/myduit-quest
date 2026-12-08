@@ -39,7 +39,7 @@ export function LoginForm({ nonaktif }: { nonaktif: boolean }) {
   return (
     <>
       <Card hero className="!p-6">
-        <h2 className="mb-1 font-display text-xl font-bold text-white">Masuk ke Markas</h2>
+        <h2 className="mb-1 font-display text-xl font-bold text-ink">Masuk ke akunmu</h2>
         <p className="mb-5 text-sm text-mute">Lanjutkan petualangan keuanganmu.</p>
         <form onSubmit={submit}>
           <Field label="Email">
@@ -49,7 +49,7 @@ export function LoginForm({ nonaktif }: { nonaktif: boolean }) {
             <Input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password kamu" />
           </Field>
           {error && (
-            <p role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-rose/30 bg-rose/10 px-3 py-2 text-sm font-medium text-rose-200">
+            <p role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-danger/30 bg-danger/10 px-3 py-2 text-sm font-medium text-danger">
               <AlertCircle size={16} className="mt-0.5 shrink-0" /> {error}
             </p>
           )}
@@ -59,15 +59,15 @@ export function LoginForm({ nonaktif }: { nonaktif: boolean }) {
         </form>
         <p className="mt-5 text-center text-sm text-mute">
           Belum punya akun?{" "}
-          <Link href="/register" className="font-semibold text-cyan hover:underline">
+          <Link href="/register" className="font-semibold text-secondary hover:underline">
             Daftar dulu
           </Link>
         </p>
       </Card>
 
-      <div className="mt-4 rounded-2xl border border-dashed border-white/15 p-3.5">
+      <div className="mt-4 rounded-2xl border border-dashed border-line p-3.5">
         <p className="mb-2.5 text-center text-xs text-mute">
-          <span className="font-semibold uppercase tracking-widest">Akun demo</span> · password <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-gold">Demo12345!</code>
+          <span className="font-semibold uppercase tracking-widest">Akun demo</span> · password <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-primary">Demo12345!</code>
         </p>
         <div className="grid grid-cols-3 gap-2">
           {DEMO.map(({ label, email: em, Icon }) => (

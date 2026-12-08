@@ -128,14 +128,14 @@ export function GoalsManager({ goals, deposits, userId }: { goals: GoalProgress[
             </div>
             <div className="mt-0.5 flex flex-wrap gap-1.5">
               {completed ? <Badge color="#34d399">Boss kalah</Badge> : <Badge color="#fb7185">Boss HP {Math.round(100 - pct)}%</Badge>}
-              {g.deadline && <Badge color="#22d3ee">Tenggat {fmtDate(g.deadline)}</Badge>}
+              {g.deadline && <Badge color="#6366f1">Tenggat {fmtDate(g.deadline)}</Badge>}
             </div>
           </div>
         </div>
         <div className="mt-3">
           <HpBar pct={100 - pct} tone="boss" />
           <p className="mt-1.5 text-sm text-mute">
-            Terkumpul <b className="text-white">{rupiah(saved)}</b> dari {rupiah(target)}
+            Terkumpul <b className="text-ink">{rupiah(saved)}</b> dari {rupiah(target)}
             {!completed && <> · sisa {rupiah(Math.max(0, target - saved))}</>}
           </p>
         </div>
@@ -152,7 +152,7 @@ export function GoalsManager({ goals, deposits, userId }: { goals: GoalProgress[
           </Button>
         </div>
         {open === g.id && (
-          <ul className="mt-3 divide-y divide-white/10 rounded-xl bg-white/[0.04] px-3 text-sm">
+          <ul className="mt-3 divide-y divide-line rounded-xl bg-primary/[0.04] px-3 text-sm">
             {list.length === 0 && <li className="py-2 text-mute">Belum ada setoran.</li>}
             {list.map((d) => (
               <li key={d.id} className="flex items-center justify-between gap-2 py-2">
@@ -160,9 +160,9 @@ export function GoalsManager({ goals, deposits, userId }: { goals: GoalProgress[
                   {fmtDate(d.deposited_on)} {d.note && <span className="text-mute">· {d.note}</span>}
                 </span>
                 <span className="flex items-center gap-3">
-                  <b className="text-emerald">+{rupiah(d.amount)}</b>
+                  <b className="text-success">+{rupiah(d.amount)}</b>
                   <Can perm="goals.delete">
-                    <button aria-label="Hapus setoran" className="grid h-7 w-7 place-items-center rounded-lg text-rose hover:bg-white/10" onClick={() => setDelDep(d)}>
+                    <button aria-label="Hapus setoran" className="grid h-7 w-7 place-items-center rounded-lg text-danger hover:bg-primary/10" onClick={() => setDelDep(d)}>
                       <Trash2 size={14} />
                     </button>
                   </Can>
@@ -249,7 +249,7 @@ export function GoalsManager({ goals, deposits, userId }: { goals: GoalProgress[
         {dep && (
           <form onSubmit={(e) => { e.preventDefault(); deposit(); }}>
             <p className="mb-3 text-sm text-mute">
-              Sisa HP boss setara <b className="text-white">{rupiah(Math.max(0, Number(dep.goal.target_amount) - Number(dep.goal.saved)))}</b>. Setoran mencapai target = boss kalah (+100 XP).
+              Sisa HP boss setara <b className="text-ink">{rupiah(Math.max(0, Number(dep.goal.target_amount) - Number(dep.goal.saved)))}</b>. Setoran mencapai target = boss kalah (+100 XP).
             </p>
             <Field label="Nominal setoran (Rp)">
               <Input type="number" inputMode="numeric" min={1} step="1" value={dep.amount} onChange={(e) => setDep({ ...dep, amount: e.target.value })} autoFocus />
@@ -265,8 +265,8 @@ export function GoalsManager({ goals, deposits, userId }: { goals: GoalProgress[
         )}
       </Modal>
 
-      <ConfirmDialog open={!!delGoal} loading={busy} onClose={() => setDelGoal(null)} onConfirm={removeGoal} message={<>Quest <b className="text-white">{delGoal?.name}</b> beserta semua riwayat setorannya akan dihapus permanen.</>} />
-      <ConfirmDialog open={!!delDep} loading={busy} onClose={() => setDelDep(null)} onConfirm={removeDep} message={<>Setoran sebesar <b className="text-white">{delDep && rupiah(delDep.amount)}</b> akan dihapus dan progres quest berkurang.</>} />
+      <ConfirmDialog open={!!delGoal} loading={busy} onClose={() => setDelGoal(null)} onConfirm={removeGoal} message={<>Quest <b className="text-ink">{delGoal?.name}</b> beserta semua riwayat setorannya akan dihapus permanen.</>} />
+      <ConfirmDialog open={!!delDep} loading={busy} onClose={() => setDelDep(null)} onConfirm={removeDep} message={<>Setoran sebesar <b className="text-ink">{delDep && rupiah(delDep.amount)}</b> akan dihapus dan progres quest berkurang.</>} />
     </>
   );
 }

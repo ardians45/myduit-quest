@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/ui/Misc";
 import { TransactionsManager } from "./TransactionsManager";
 import type { Category, Transaction } from "@/lib/types";
 
-export const metadata = { title: "Loot & Damage | Myduit Gweh" };
+export const metadata = { title: "Transaksi | Myduit Gweh" };
 
 type SP = { from?: string; to?: string; kind?: string; category?: string; wallet?: string; q?: string; new?: string };
 
@@ -35,7 +35,7 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
 
   return (
     <>
-      <PageHeader title="Loot & Damage" subtitle="Catat pemasukan (loot) dan pengeluaran (damage)" icon="swords" />
+      <PageHeader title="Transaksi" subtitle="Catat pemasukan dan pengeluaranmu, dapat +10 XP tiap catatan" icon="swords" />
       <TransactionsManager
         key={sp.new === "1" ? "new" : "list"}
         transactions={(tx.data ?? []) as Transaction[]}

@@ -44,7 +44,7 @@ export function RowMenu({ items, label = "Aksi" }: { items: RowMenuItem[]; label
           if (!r) return;
           setPos(pos ? null : { top: r.bottom + 6, right: Math.max(8, window.innerWidth - r.right) });
         }}
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-mute transition hover:bg-white/10 hover:text-white"
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-mute transition hover:bg-primary/10 hover:text-primary"
       >
         <MoreHorizontal size={20} />
       </button>
@@ -54,7 +54,7 @@ export function RowMenu({ items, label = "Aksi" }: { items: RowMenuItem[]; label
           <div
             role="menu"
             style={{ top: pos.top, right: pos.right }}
-            className="glass fixed z-[71] min-w-40 overflow-hidden rounded-2xl border border-white/10 p-1.5 shadow-2xl"
+            className="glass fixed z-[71] min-w-40 overflow-hidden rounded-2xl border border-line p-1.5 shadow-2xl"
           >
             {items.map((it) => (
               <button
@@ -64,8 +64,8 @@ export function RowMenu({ items, label = "Aksi" }: { items: RowMenuItem[]; label
                   setPos(null);
                   it.onClick();
                 }}
-                className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold transition hover:bg-white/10 ${
-                  it.danger ? "text-rose" : "text-ink"
+                className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold transition hover:bg-primary/10 ${
+                  it.danger ? "text-danger" : "text-ink"
                 }`}
               >
                 {it.icon}

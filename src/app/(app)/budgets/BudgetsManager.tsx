@@ -46,7 +46,7 @@ export function BudgetsManager({ month, budgets, categories, userId }: { month: 
     if (error) return toast(error.code === "23505" ? "Kategori ini sudah punya anggaran di bulan ini." : friendlyError(error), "error");
     const creating = !form.id;
     setForm(null);
-    toast(creating ? "Perisai baru terpasang!" : "Anggaran diperbarui.");
+    toast(creating ? "Benteng diperkuat!" : "Anggaran diperbarui.");
     if (creating) await reward(20);
     else refresh();
   }
@@ -90,7 +90,7 @@ export function BudgetsManager({ month, budgets, categories, userId }: { month: 
             const ratio = Number(b.spent) / Number(b.limit_amount);
             const left = Math.max(0, 100 - ratio * 100);
             const over = Number(b.spent) > Number(b.limit_amount);
-            const tone = over || left <= 25 ? "#fb7185" : left <= 50 ? "#f5b83d" : "#34d399";
+            const tone = over || left <= 25 ? "#f43f5e" : left <= 50 ? "#d97706" : "#22c55e";
             return (
               <Card key={b.id} lift>
                 <div className="flex items-center gap-3">
@@ -116,9 +116,9 @@ export function BudgetsManager({ month, budgets, categories, userId }: { month: 
                   <HpBar pct={left} />
                 </div>
                 <p className="mt-2 text-sm text-mute">
-                  <b className="font-display text-white">{rupiah(b.spent)}</b> dari {rupiah(b.limit_amount)}
+                  <b className="font-display text-ink">{rupiah(b.spent)}</b> dari {rupiah(b.limit_amount)}
                 </p>
-                <p className={`text-xs font-semibold ${over ? "text-rose" : "text-mute"}`}>
+                <p className={`text-xs font-semibold ${over ? "text-danger" : "text-mute"}`}>
                   {over ? `Lewat ${rupiah(Number(b.spent) - Number(b.limit_amount))}` : `Sisa ${rupiah(Number(b.limit_amount) - Number(b.spent))}`}
                 </p>
               </Card>
@@ -166,7 +166,7 @@ export function BudgetsManager({ month, budgets, categories, userId }: { month: 
         loading={busy}
         onClose={() => setDel(null)}
         onConfirm={remove}
-        message={<>Anggaran <b className="text-white">{del && catMap.get(del.category_id)?.name}</b> bulan ini akan dihapus. Transaksinya tidak ikut terhapus.</>}
+        message={<>Anggaran <b className="text-ink">{del && catMap.get(del.category_id)?.name}</b> bulan ini akan dihapus. Transaksinya tidak ikut terhapus.</>}
       />
     </>
   );

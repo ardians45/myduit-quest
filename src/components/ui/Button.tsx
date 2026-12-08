@@ -4,19 +4,16 @@ import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode, MouseEvent } from "react";
 
-/** Nama lama (gold/green/red/blue) tetap diterima agar kode halaman tidak perlu berubah. */
-type Variant = "primary" | "secondary" | "ghost" | "danger" | "success" | "gold" | "green" | "red" | "blue";
+/** primary = navy gelap, accent = ungu bergradien (aksi utama yang menonjol). */
+type Variant = "primary" | "accent" | "secondary" | "ghost" | "danger" | "success";
 
 const VARIANT: Record<Variant, string> = {
   primary: "",
-  gold: "",
-  blue: "",
+  accent: "btn-accent",
   success: "btn-success",
-  green: "btn-success",
   danger: "btn-danger",
-  red: "btn-danger",
   secondary: "btn-secondary",
-  ghost: "btn-secondary",
+  ghost: "btn-ghost",
 };
 
 function buzz() {
@@ -33,7 +30,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean;
 }
 
-/** Tombol: primer bergradien violet, tekan = turun 1px + mengecil sedikit. */
+/** Tombol: primer navy gelap, tekan = mengecil sedikit. */
 export function Button({ variant = "primary", small, loading, className = "", onClick, disabled, children, ...rest }: ButtonProps) {
   return (
     <button

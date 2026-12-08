@@ -9,7 +9,7 @@ import type { ActivityLog } from "@/lib/types";
 export const metadata = { title: "Log Aktivitas | Myduit Gweh" };
 
 const ENTITIES = ["transactions", "wallets", "budgets", "savings_goals", "goal_deposits", "categories", "challenges", "challenge_claims", "achievements", "roles", "role_permissions", "profiles"];
-const ACTION_COLOR: Record<string, string> = { create: "#34d399", update: "#22d3ee", delete: "#fb7185", unlock: "#f5b83d" };
+const ACTION_COLOR: Record<string, string> = { create: "#22c55e", update: "#6366f1", delete: "#f43f5e", unlock: "#d97706" };
 const ACTION_LABEL: Record<string, string> = { create: "Buat", update: "Ubah", delete: "Hapus", unlock: "Buka" };
 
 function summary(l: ActivityLog): string {
@@ -43,11 +43,11 @@ export default async function AdminLogsPage({ searchParams }: { searchParams: Pr
         <EmptyState icon="scroll-text" title="Belum ada log" />
       ) : (
         <Card className="!p-2">
-          <ul className="divide-y divide-white/[0.06]">
+          <ul className="divide-y divide-line">
             {logs.map((l) => (
               <li key={l.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-2.5 text-sm">
                 <Badge color={ACTION_COLOR[l.action] ?? "#94a3b8"}>{ACTION_LABEL[l.action] ?? l.action}</Badge>
-                <span className="font-display text-[13px] font-semibold text-white">{l.entity}</span>
+                <span className="font-display text-[13px] font-semibold text-ink">{l.entity}</span>
                 <span className="min-w-0 flex-1 truncate text-mute">{summary(l)}</span>
                 <span className="num text-xs text-mute">
                   {l.actor_name ?? "Sistem"} · {fmtDateTime(l.created_at)}

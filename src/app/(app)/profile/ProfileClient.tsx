@@ -39,14 +39,14 @@ export function ProfileEditor() {
       <div className="flex items-center gap-4">
         <Avatar name={profile.avatar} size={84} ring />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-2xl font-bold leading-tight text-white">{profile.display_name}</p>
+          <p className="truncate font-display text-2xl font-black leading-tight text-ink">{profile.display_name}</p>
           <p className="truncate text-sm text-mute">{profile.email}</p>
           <div className="mt-1.5">
             <Badge>{role?.name ?? "Tanpa role"}</Badge>
           </div>
         </div>
         <Button small variant="secondary" onClick={() => setOpen(true)}>
-          <Pencil size={14} /> Ubah
+          <Pencil size={14} /> <span className="hidden sm:inline">Ubah</span>
         </Button>
       </div>
       <Modal
@@ -85,13 +85,13 @@ export function ProfileEditor() {
                   aria-pressed={on}
                   aria-label={AVATAR_LABELS[k]}
                   className={`relative flex flex-col items-center gap-1 rounded-2xl border p-1.5 transition ${
-                    on ? "border-violet bg-violet/15 shadow-[0_0_18px_-4px_rgba(139,92,246,0.9)]" : "border-transparent hover:bg-white/5"
+                    on ? "border-primary bg-lav shadow-[0_8px_20px_-8px_rgba(147,51,234,0.6)]" : "border-transparent hover:bg-lav/60"
                   }`}
                 >
                   <Avatar name={k} size={56} />
-                  <span className={`text-[11px] font-semibold ${on ? "text-white" : "text-mute"}`}>{AVATAR_LABELS[k]}</span>
+                  <span className={`text-[11px] font-semibold ${on ? "text-primary" : "text-mute"}`}>{AVATAR_LABELS[k]}</span>
                   {on && (
-                    <span className="absolute right-1 top-1 grid h-4 w-4 place-items-center rounded-full bg-violet text-white">
+                    <span className="absolute right-1 top-1 grid h-4 w-4 place-items-center rounded-full bg-primary text-white">
                       <Check size={11} strokeWidth={3.5} />
                     </span>
                   )}
@@ -106,21 +106,23 @@ export function ProfileEditor() {
   );
 }
 
+const TINT = ["bg-lav text-primary", "bg-mint text-green-600", "bg-peach text-orange-600", "bg-sky text-blue-600"];
+
 export function GuildMenu() {
   const { permissions } = useSession();
   const items = visibleNav(permissions).filter((i) => i.href !== "/profile");
   return (
     <>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {items.map((n) => {
+        {items.map((n, i) => {
           const Icon = n.icon;
           return (
             <Link key={n.href} href={n.href}>
               <Card lift className="!p-3.5">
-                <span className="tile mb-2 bg-violet/15">
-                  <Icon size={19} className="text-[#cdbbff]" />
+                <span className={`tile mb-2 ${TINT[i % TINT.length]}`}>
+                  <Icon size={19} />
                 </span>
-                <p className="font-display text-sm font-bold leading-tight text-white">{n.label}</p>
+                <p className="font-display text-sm font-extrabold leading-tight text-ink">{n.label}</p>
                 <p className="text-xs text-mute">{n.sub}</p>
               </Card>
             </Link>

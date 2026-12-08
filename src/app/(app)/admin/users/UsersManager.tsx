@@ -58,7 +58,7 @@ export function UsersManager({ users, roles, selfId }: { users: Profile[]; roles
                 <Avatar name={u.avatar} size={44} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-display text-base font-bold leading-tight">
-                    {u.display_name} {self && <Badge color="#22d3ee">Kamu</Badge>} {!u.is_active && <Badge color="#fb7185">Nonaktif</Badge>}
+                    {u.display_name} {self && <Badge color="#6366f1">Kamu</Badge>} {!u.is_active && <Badge color="#fb7185">Nonaktif</Badge>}
                   </p>
                   <p className="truncate text-xs text-mute">
                     {u.email} · gabung {fmtDate(u.created_at)} · Lv {u.level} {levelTitle(u.level)} · {num(u.xp)} XP
@@ -104,7 +104,7 @@ export function UsersManager({ users, roles, selfId }: { users: Profile[]; roles
         confirmLabel="Ya, nonaktifkan"
         onClose={() => setTarget(null)}
         onConfirm={() => target && setActive(target, false)}
-        message={<><b className="text-white">{target?.display_name}</b> tidak akan bisa masuk atau mengakses data lagi sampai diaktifkan kembali. Datanya tetap aman.</>}
+        message={<><b className="text-ink">{target?.display_name}</b> tidak akan bisa masuk atau mengakses data lagi sampai diaktifkan kembali. Datanya tetap aman.</>}
       />
     </>
   );

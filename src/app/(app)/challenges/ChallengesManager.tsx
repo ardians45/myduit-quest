@@ -97,7 +97,7 @@ export function ChallengesManager({
                       <Sparkles size={11} /> +{c.xp_reward} XP
                     </Badge>
                     {!c.is_active && <Badge color="#94a3b8">Nonaktif</Badge>}
-                    {canManage && <Badge color="#22d3ee">{totalClaims[c.id] ?? 0}x diklaim</Badge>}
+                    {canManage && <Badge color="#6366f1">{totalClaims[c.id] ?? 0}x diklaim</Badge>}
                   </div>
                 </div>
                 {canManage && (
@@ -115,7 +115,7 @@ export function ChallengesManager({
                   <Button small variant={done ? "secondary" : "success"} disabled={done || !c.is_active} loading={claiming === c.id} onClick={() => claim(c)}>
                     {done ? (
                       <>
-                        <CheckCircle2 size={15} className="text-emerald" /> Sudah diklaim hari ini
+                        <CheckCircle2 size={15} className="text-success" /> Sudah diklaim hari ini
                       </>
                     ) : (
                       `Klaim +${c.xp_reward} XP`
@@ -155,7 +155,7 @@ export function ChallengesManager({
               <Input type="number" min={1} max={1000} value={form.xp_reward} onChange={(e) => setForm({ ...form, xp_reward: e.target.value })} />
             </Field>
             <IconPicker value={form.icon} onChange={(icon) => setForm({ ...form, icon })} groups={PICKER_SETS.challenge} />
-            <div className="mb-2 flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5">
+            <div className="mb-2 flex items-center justify-between gap-3 rounded-xl border border-line bg-primary/[0.04] px-3 py-2.5">
               <span className="text-sm font-semibold">Aktif (bisa diklaim pemain)</span>
               <Switch checked={form.is_active} onChange={(v) => setForm({ ...form, is_active: v })} label="Aktif" />
             </div>
@@ -164,7 +164,7 @@ export function ChallengesManager({
         )}
       </Modal>
 
-      <ConfirmDialog open={!!del} loading={busy} onClose={() => setDel(null)} onConfirm={remove} message={<>Tantangan <b className="text-white">{del?.title}</b> dan riwayat klaimnya akan dihapus.</>} />
+      <ConfirmDialog open={!!del} loading={busy} onClose={() => setDel(null)} onConfirm={remove} message={<>Tantangan <b className="text-ink">{del?.title}</b> dan riwayat klaimnya akan dihapus.</>} />
     </>
   );
 }

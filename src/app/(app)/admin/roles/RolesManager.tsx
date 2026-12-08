@@ -109,7 +109,7 @@ export function RolesManager({
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="font-display text-lg font-bold leading-tight">{r.name}</p>
-                <p className="num mt-0.5 text-xs font-semibold text-cyan">
+                <p className="num mt-0.5 text-xs font-semibold text-secondary">
                   {r.code} · {userCount[r.id] ?? 0} pengguna
                 </p>
               </div>
@@ -134,9 +134,9 @@ export function RolesManager({
           <table className="w-full min-w-[520px] border-collapse text-sm">
             <thead>
               <tr>
-                <th className="sticky left-0 top-0 z-30 border-b border-white/10 bg-[#0d1126] px-3 py-3 text-left font-display text-sm font-bold">Permission</th>
+                <th className="sticky left-0 top-0 z-30 border-b border-line bg-white px-3 py-3 text-left font-display text-sm font-bold">Permission</th>
                 {roles.map((r) => (
-                  <th key={r.id} className="sticky top-0 z-20 whitespace-nowrap border-b border-white/10 bg-[#0d1126] px-3 py-3 text-center font-display text-sm font-bold">
+                  <th key={r.id} className="sticky top-0 z-20 whitespace-nowrap border-b border-line bg-white px-3 py-3 text-center font-display text-sm font-bold">
                     {r.name}
                   </th>
                 ))}
@@ -183,7 +183,7 @@ export function RolesManager({
         )}
       </Modal>
 
-      <ConfirmDialog open={!!del} loading={busy} onClose={() => setDel(null)} onConfirm={remove} message={<>Role <b className="text-white">{del?.name}</b> akan dihapus beserta pengaturan izinnya. Role yang masih dipakai pengguna tidak bisa dihapus.</>} />
+      <ConfirmDialog open={!!del} loading={busy} onClose={() => setDel(null)} onConfirm={remove} message={<>Role <b className="text-ink">{del?.name}</b> akan dihapus beserta pengaturan izinnya. Role yang masih dipakai pengguna tidak bisa dihapus.</>} />
     </>
   );
 }
@@ -206,17 +206,17 @@ function PermGroup({
   const Icon = MODULE_ICON[module] ?? Circle;
   return (
     <>
-      <tr className="bg-[#0a0e1f]">
-        <td colSpan={roles.length + 1} className="px-3 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
+      <tr className="bg-lav">
+        <td colSpan={roles.length + 1} className="px-3 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
           <span className="inline-flex items-center gap-2">
             <Icon size={14} /> {module}
           </span>
         </td>
       </tr>
       {perms.map((p) => (
-        <tr key={p.id} className="border-t border-white/[0.06] hover:bg-white/[0.03]">
-          <td className="sticky left-0 z-10 bg-[#0d1126] px-3 py-2">
-            <code className="text-[13px] font-semibold text-white">{p.code}</code>
+        <tr key={p.id} className="border-t border-line hover:bg-primary/[0.04]">
+          <td className="sticky left-0 z-10 bg-white px-3 py-2">
+            <code className="text-[13px] font-semibold text-ink">{p.code}</code>
             <div className="text-xs text-mute">{p.description}</div>
           </td>
           {roles.map((r) => {
